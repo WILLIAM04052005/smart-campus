@@ -42,22 +42,22 @@ export default function Register() {
         )}
 
         <div className="flex gap-3">
-          <label className="flex flex-col gap-1 text-sm flex-1">
+          <label className="flex flex-col gap-1 text-sm flex-1 min-w-0">
             Prénom
             <input
               required
               value={form.firstName}
               onChange={(e) => updateField("firstName", e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
+              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
             />
           </label>
-          <label className="flex flex-col gap-1 text-sm flex-1">
+          <label className="flex flex-col gap-1 text-sm flex-1 min-w-0">
             Nom
             <input
               required
               value={form.lastName}
               onChange={(e) => updateField("lastName", e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
+              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
             />
           </label>
         </div>
@@ -69,7 +69,7 @@ export default function Register() {
             required
             value={form.email}
             onChange={(e) => updateField("email", e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
+            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
           />
         </label>
 
@@ -81,7 +81,7 @@ export default function Register() {
             minLength={8}
             value={form.password}
             onChange={(e) => updateField("password", e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
+            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 outline-none focus:border-emerald-500"
           />
         </label>
 
