@@ -2,6 +2,17 @@ import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+// Comptes de démonstration créés par `npm run seed` côté backend. Leur mot
+// de passe est public (il figure dans le README) : ils ne donnent accès
+// qu'à des données fictives. Désactivable avec VITE_DEMO_LOGIN=false.
+const DEMO_ENABLED = import.meta.env.VITE_DEMO_LOGIN !== "false";
+const DEMO_PASSWORD = "Demo2026!";
+const DEMO_ACCOUNTS = [
+  { label: "Étudiant", detail: "notes, absences, bulletin", email: "etudiant@nextcampus.demo" },
+  { label: "Enseignant", detail: "saisie des notes et absences", email: "enseignant@nextcampus.demo" },
+  { label: "Administrateur", detail: "gestion et statistiques", email: "admin@nextcampus.demo" },
+];
+
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -11,19 +22,23 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function signIn(emailValue: string, passwordValue: string) {
     setError(null);
     setIsSubmitting(true);
 
     try {
-      await login(email, password);
-      navigate("/");
+      await login(emailValue, passwordValue);
+      navigate("/"); // redirection vers le tableau de bord une fois connecté
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur de connexion.");
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    return signIn(email, password);
   }
 
   return (
@@ -74,6 +89,29 @@ export default function Login() {
             Inscrivez-vous
           </Link>
         </p>
+
+        {DEMO_ENABLED && (
+          <div className="border-t border-slate-700 pt-4 flex flex-col gap-2">
+            <p className="text-xs uppercase tracking-wide text-slate-500 text-center">
+              Essayer la démo (données fictives)
+            </p>
+            {DEMO_ACCOUNTS.map((a) => (
+              <button
+                key={a.email}
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => signIn(a.email, DEMO_PASSWORD)}
+                className="flex justify-between items-center bg-slate-900 hover:bg-slate-700 disabled:opacity-50 border border-slate-700 rounded-lg px-3 py-2 text-sm text-left transition"
+              >
+                <span className="font-medium">{a.label}</span>
+                <span className="text-xs text-slate-500">{a.detail}</span>
+              </button>
+            ))}
+            <p className="text-xs text-slate-500 text-center">
+              Le serveur gratuit peut mettre une minute à se réveiller.
+            </p>
+          </div>
+        )}
       </form>
     </div>
   );
