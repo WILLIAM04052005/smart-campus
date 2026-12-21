@@ -6,7 +6,7 @@ Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, dévelop
 
 | | |
 |---|---|
-| **Démo en ligne** | https://VOTRE-URL.vercel.app |
+| **Démo en ligne** | https://smart-campus-nu-gilt.vercel.app/login |
 | **API (état de santé)** | https://smart-campus-api-awjo.onrender.com/api/health |
 | **Code source** | https://github.com/WILLIAM04052005/smart-campus |
 
@@ -14,13 +14,15 @@ Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, dévelop
 
 **Stack** : React · TypeScript · Vite · Tailwind CSS · Node.js · Express · PostgreSQL · Prisma · JWT · Jest · Render · Vercel · Neon
 
-<!-- ===== À COMPLÉTER : captures d'écran (très utile pour un recruteur) =====
+<!-- captures d'écran (très utile pour un recruteur) =====
 Créez un dossier docs/screenshots/, ajoutez-y 3 à 4 captures (connexion, tableau de bord admin,
 espace enseignant, espace étudiant, bulletin PDF), puis décommentez et adaptez :
 
 ## Aperçu
-![Tableau de bord administrateur](docs/screenshots/admin.png)
+![Page Connexion](Doc/Screenshort/connexion.png)
+![Tableau de bord administrateur](Doc/screenshot/admin.png)
 ![Espace étudiant](docs/screenshots/etudiant.png)
+![Espace enseignant](docs/screenshots/enseignant.png)
 ================================================================ -->
 
 ---
