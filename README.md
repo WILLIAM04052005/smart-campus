@@ -2,7 +2,7 @@
 
 **Plateforme web de gestion de la vie académique** : emploi du temps, notes, absences, annonces, réservation de ressources, notifications, statistiques et bulletins PDF, dans une seule application dont l'interface et les droits s'adaptent au rôle de chaque utilisateur (étudiant, enseignant, administrateur).
 
-Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, développé, testé et déployé seul.
+Projet Personel **Développeur Web Fullstack**, conçu, développé, testé et déployé.
 
 | | |
 |---|---|
@@ -18,11 +18,11 @@ Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, dévelop
 
 ## Aperçu
 
-![Page Connexion](Doc/Screenshort/connexion(1).png)
+![Page Connexion](Doc/Screenshort/connexion.png)
 ![Tableau de bord administrateur](Doc/Screenshort/admin.png)
 ![Espace étudiant](Doc/Screenshort/etudiant.png)
 ![Espace enseignant](Doc/Screenshort/enseignant.png)
-================================================================ --
+============================================================== --
 
 ---
 
@@ -71,19 +71,19 @@ Le principe qui structure toute l'application est le **contrôle d'accès basé 
 
 | Fonctionnalité | Étudiant | Enseignant | Administrateur |
 |---|:---:|:---:|:---:|
-| Inscription, connexion, déconnexion (JWT) | ✅ | ✅ | ✅ |
-| Gérer classes, matières, affectation des enseignants et des étudiants | – | – | ✅ |
-| Gérer les rôles des comptes | – | – | ✅ |
-| Saisir des absences et des notes | – | ✅ *(ses matières uniquement)* | via l'API |
-| Consulter ses notes, absences et sa moyenne | ✅ | – | – |
-| Consulter l'emploi du temps de sa classe | ✅ | – | – |
-| Consulter les annonces | ✅ *(globales + sa classe)* | ✅ | ✅ |
-| Publier des annonces | – | ✅ | ✅ |
-| Réserver une salle / du matériel (**détection automatique des conflits de créneaux**) | ✅ | ✅ | ✅ |
-| Gérer les ressources réservables | – | – | ✅ |
-| Notifications internes (cloche, compteur de non-lues) | ✅ | ✅ | ✅ |
-| Tableau de bord statistique (effectifs, absentéisme, moyennes) | – | – | ✅ |
-| Bulletin de notes en **PDF** | ✅ *(le sien)* | via l'API *(ses classes)* | ✅ *(tous)* |
+| Inscription, connexion, déconnexion (JWT) | Bon | Bon | Bon |
+| Gérer classes, matières, affectation des enseignants et des étudiants | – | – | Bon |
+| Gérer les rôles des comptes | – | – | Bon |
+| Saisir des absences et des notes | – | Bon *(ses matières uniquement)* | via l'API |
+| Consulter ses notes, absences et sa moyenne | Bon | – | – |
+| Consulter l'emploi du temps de sa classe | Bon | – | – |
+| Consulter les annonces | Bon *(globales + sa classe)* | Bon | Bon |
+| Publier des annonces | – | Bon | Bon |
+| Réserver une salle/du matériel (**détection automatique des conflits de créneaux**) | Bon | Bon | Bon |
+| Gérer les ressources réservables | – | – | Bon |
+| Notifications internes (cloche, compteur de non-lues) | Bon | Bon | Bon |
+| Tableau de bord statistique (effectifs, absentéisme, moyennes) | – | – | Bon |
+| Bulletin de notes en **PDF** | Bon *(le sien)* | via l'API *(ses classes)* | Bon *(tous)* |
 
 ### Points à connaître (transparence)
 
