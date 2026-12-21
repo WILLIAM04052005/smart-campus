@@ -271,32 +271,17 @@ npm run seed:reset    # supprime puis recrée uniquement les données de démo
 
 Les données de démo sont repérables (e-mails en `@nextcampus.demo`) : `seed:reset` ne touche jamais aux autres comptes. La page de connexion propose ensuite trois boutons **« Essayer la démo »** (étudiant, enseignant, administrateur).
 
-### 5. (Alternative) Créer un compte administrateur à la main
 
-L'inscription crée toujours un compte **étudiant** (voir la partie Sécurité) : il n'existe volontairement aucun écran pour s'auto-promouvoir. Pour obtenir un premier administrateur :
-
-1. Inscrivez-vous depuis l'application (http://localhost:5173/register).
-2. Dans un terminal, ouvrez l'interface de gestion de la base :
-   ```bash
-   cd backend
-   npx prisma studio
-   ```
-3. Dans la table **User**, changez le champ `role` de votre compte en `ADMIN`, puis enregistrez.
-4. Déconnectez-vous et reconnectez-vous dans l'application.
-
-Depuis le panneau d'administration, vous pouvez ensuite créer une classe et une matière, promouvoir un compte en enseignant, l'affecter à la matière, et rattacher un étudiant à la classe.
-
-### Parcours de démonstration conseillé
+### Parcours de démonstration
 
 1. **Admin** : créer une classe, une matière ; promouvoir un second compte en `TEACHER` et l'affecter à la matière ; rattacher un troisième compte (étudiant) à la classe.
 2. **Enseignant** : saisir une note et une absence pour l'étudiant.
 3. **Étudiant** : voir la notification (cloche), la note, l'absence, puis télécharger son bulletin PDF.
 4. **Réservations** : créer une ressource (admin), réserver un créneau, puis tenter un créneau qui chevauche le premier pour voir le conflit détecté.
-5. **Admin** : ouvrir l'onglet *Statistiques*.
 
 ### Comptes de démonstration (version en ligne)
 
-Ces comptes ne contiennent que des données fictives et leur mot de passe est volontairement public. Ne le réutilisez jamais ailleurs. Vous pouvez aussi cliquer sur les boutons « Essayer la démo » de la page de connexion.
+Ces comptes ne contiennent que des données fictives et leur mot de passe est volontairement public. Vous pouvez aussi cliquer sur les boutons « Essayer la démo » de la page de connexion.
 
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
