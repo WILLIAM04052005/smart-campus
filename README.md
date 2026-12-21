@@ -14,16 +14,14 @@ Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, dévelop
 
 **Stack** : React · TypeScript · Vite · Tailwind CSS · Node.js · Express · PostgreSQL · Prisma · JWT · Jest · Render · Vercel · Neon
 
-<!-- captures d'écran (très utile pour un recruteur) =====
-Créez un dossier docs/screenshots/, ajoutez-y 3 à 4 captures (connexion, tableau de bord admin,
-espace enseignant, espace étudiant, bulletin PDF), puis décommentez et adaptez :
+-- captures d'écran
 
 ## Aperçu
 ![Page Connexion](Doc/Screenshort/connexion.png)
-![Tableau de bord administrateur](Doc/screenshot/admin.png)
+![Tableau de bord administrateur](Doc/Screenshort/admin.png)
 ![Espace étudiant](docs/screenshots/etudiant.png)
 ![Espace enseignant](docs/screenshots/enseignant.png)
-================================================================ -->
+================================================================ --
 
 ---
 
