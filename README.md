@@ -272,13 +272,6 @@ npm run seed:reset    # supprime puis recrée uniquement les données de démo
 Les données de démo sont repérables (e-mails en `@nextcampus.demo`) : `seed:reset` ne touche jamais aux autres comptes. La page de connexion propose ensuite trois boutons **« Essayer la démo »** (étudiant, enseignant, administrateur).
 
 
-### Parcours de démonstration
-
-1. **Admin** : créer une classe, une matière ; promouvoir un second compte en `TEACHER` et l'affecter à la matière ; rattacher un troisième compte (étudiant) à la classe.
-2. **Enseignant** : saisir une note et une absence pour l'étudiant.
-3. **Étudiant** : voir la notification (cloche), la note, l'absence, puis télécharger son bulletin PDF.
-4. **Réservations** : créer une ressource (admin), réserver un créneau, puis tenter un créneau qui chevauche le premier pour voir le conflit détecté.
-
 ### Comptes de démonstration (version en ligne)
 
 Ces comptes ne contiennent que des données fictives et leur mot de passe est volontairement public. Vous pouvez aussi cliquer sur les boutons « Essayer la démo » de la page de connexion.
@@ -290,6 +283,13 @@ Ces comptes ne contiennent que des données fictives et leur mot de passe est vo
 | Étudiant | `etudiant@nextcampus.demo` | `Demo2026!` |
 
 ---
+
+### Parcours de démonstration
+
+1. **Admin** : créer une classe, une matière ; promouvoir un second compte en `TEACHER` et l'affecter à la matière ; rattacher un troisième compte (étudiant) à la classe.
+2. **Enseignant** : saisir une note et une absence pour l'étudiant.
+3. **Étudiant** : voir la notification (cloche), la note, l'absence, puis télécharger son bulletin PDF.
+4. **Réservations** : créer une ressource (admin), réserver un créneau, puis tenter un créneau qui chevauche le premier pour voir le conflit détecté.
 
 ## 8. Tests automatisés
 
@@ -308,7 +308,7 @@ cd backend
 npm test
 ```
 
-> ⚠️ Les tests s'exécutent contre la base définie dans `DATABASE_URL` et suppriment les données qu'ils créent. N'utilisez pas une base contenant des données précieuses. Une base de test dédiée est une amélioration identifiée (voir la partie 11).
+>  Les tests s'exécutent contre la base définie dans `DATABASE_URL` et suppriment les données qu'ils créent. N'utilisez pas une base contenant des données précieuses. Une base de test dédiée est une amélioration identifiée (voir la partie 11).
 
 ---
 
@@ -360,4 +360,4 @@ Au-delà du résultat, le projet a été conduit avec une méthode que je retrou
 
 Je recherche actuellement un **Stage ou une alternance en développement web fullstack**.
 
-**Contact** : *[à compléter : e-mail, LinkedIn]* · **GitHub** : [WILLIAM04052005](https://github.com/WILLIAM04052005)
+**Contact** : *[abowilliam30@gmail.com, 0758257823]* · **GitHub** : [WILLIAM04052005](https://github.com/WILLIAM04052005)
