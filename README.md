@@ -19,8 +19,8 @@ Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, dévelop
 ## Aperçu
 ![Page Connexion](Doc/Screenshort/connexion.png)
 ![Tableau de bord administrateur](Doc/Screenshort/admin.png)
-![Espace étudiant](docs/screenshots/etudiant.png)
-![Espace enseignant](docs/screenshots/enseignant.png)
+![Espace étudiant](Doc/Screenshort/etudiant.png)
+![Espace enseignant](Doc/Screenshort/enseignant.png)
 ================================================================ --
 
 ---
