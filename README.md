@@ -1,20 +1,28 @@
-# Smart Campus by ABO WILLIAM JUNIOR
+# Smart Campus
 
 **Plateforme web de gestion de la vie académique** : emploi du temps, notes, absences, annonces, réservation de ressources, notifications, statistiques et bulletins PDF, dans une seule application dont l'interface et les droits s'adaptent au rôle de chaque utilisateur (étudiant, enseignant, administrateur).
 
-Projet de Personel assister par une expert Fullstack(Danielle) **Développeur Web Fullstack**, conçu, développé, testé et déployé.
+Projet de soutenance de Licence **Développeur Web Fullstack**, conçu, développé, testé et déployé seul.
 
-**Démo en ligne** | https://smart-campus-nu-gilt.vercel.app/ |
-**API (état de santé)** | https://smart-campus-api-awjo.onrender.com/api/health |
-**Code source** | https://github.com/WILLIAM04052005/smart-campus |
+| | |
+|---|---|
+| **Démo en ligne** | https://VOTRE-URL.vercel.app |
+| **API (état de santé)** | https://smart-campus-api-awjo.onrender.com/api/health |
+| **Code source** | https://github.com/WILLIAM04052005/smart-campus |
 
->**Premier chargement** : l'API est hébergée sur une offre gratuite qui se met en veille après 15 minutes d'inactivité.
+> ⏱️ **Premier chargement** : l'API est hébergée sur une offre gratuite qui se met en veille après 15 minutes d'inactivité. La première connexion peut prendre environ une minute ; ensuite tout est rapide.
 
 **Stack** : React · TypeScript · Vite · Tailwind CSS · Node.js · Express · PostgreSQL · Prisma · JWT · Jest · Render · Vercel · Neon
 
+<!-- ===== À COMPLÉTER : captures d'écran (très utile pour un recruteur) =====
+Créez un dossier docs/screenshots/, ajoutez-y 3 à 4 captures (connexion, tableau de bord admin,
+espace enseignant, espace étudiant, bulletin PDF), puis décommentez et adaptez :
+
 ## Aperçu
-![Tableau de bord administrateur](docs/screenshots/administrateurpage.png)
-![Espace étudiant](docs/screenshots/studentpage.png)
+![Tableau de bord administrateur](docs/screenshots/admin.png)
+![Espace étudiant](docs/screenshots/etudiant.png)
+================================================================ -->
+
 ---
 
 ## Sommaire
@@ -31,6 +39,7 @@ Projet de Personel assister par une expert Fullstack(Danielle) **Développeur We
 10. [Documentation du projet](#10-documentation-du-projet)
 11. [Limites connues et perspectives](#11-limites-connues-et-perspectives)
 12. [Conclusion](#12-conclusion)
+
 ---
 
 ## 1. Contexte et problématique
@@ -46,7 +55,7 @@ Le projet se place dans un contexte fictif mais réaliste : **NextCampus**, un c
 ## 2. Utilisateurs cibles (personas)
 
 | Rôle | Besoins principaux |
-
+|---|---|
 | **Étudiant** | Consulter son emploi du temps, ses notes et ses absences ; recevoir des notifications et des annonces ; réserver une salle ou du matériel ; télécharger son bulletin en PDF |
 | **Enseignant** | Saisir les notes et les absences des matières qu'il enseigne ; publier des annonces |
 | **Administrateur** | Créer les classes et les matières ; affecter les étudiants aux classes et les enseignants aux matières ; gérer les rôles des comptes ; gérer les ressources réservables ; consulter les statistiques de l'établissement ; télécharger n'importe quel bulletin |
@@ -60,24 +69,27 @@ Le principe qui structure toute l'application est le **contrôle d'accès basé 
 ### Fonctionnalités réalisées
 
 | Fonctionnalité | Étudiant | Enseignant | Administrateur |
+|---|:---:|:---:|:---:|
+| Inscription, connexion, déconnexion (JWT) | ✅ | ✅ | ✅ |
+| Gérer classes, matières, affectation des enseignants et des étudiants | – | – | ✅ |
+| Gérer les rôles des comptes | – | – | ✅ |
+| Saisir des absences et des notes | – | ✅ *(ses matières uniquement)* | via l'API |
+| Consulter ses notes, absences et sa moyenne | ✅ | – | – |
+| Consulter l'emploi du temps de sa classe | ✅ | – | – |
+| Consulter les annonces | ✅ *(globales + sa classe)* | ✅ | ✅ |
+| Publier des annonces | – | ✅ | ✅ |
+| Réserver une salle / du matériel (**détection automatique des conflits de créneaux**) | ✅ | ✅ | ✅ |
+| Gérer les ressources réservables | – | – | ✅ |
+| Notifications internes (cloche, compteur de non-lues) | ✅ | ✅ | ✅ |
+| Tableau de bord statistique (effectifs, absentéisme, moyennes) | – | – | ✅ |
+| Bulletin de notes en **PDF** | ✅ *(le sien)* | via l'API *(ses classes)* | ✅ *(tous)* |
 
-| Inscription, connexion, déconnexion (JWT)
-| Gérer classes, matières, affectation des enseignants et des étudiants
-| Gérer les rôles des comptes 
-| Saisir des absences et des notes *(ses matières uniquement)* | via l'API |
-| Consulter ses notes, absences et sa moyenne 
-| Consulter l'emploi du temps de sa classe 
-| Consulter les annonces *(globales + sa classe)* 
-| Publier des annonces 
-| Réserver une salle / du matériel (**détection automatique des conflits de créneaux**)
-| Gérer les ressources réservables 
-| Notifications internes (cloche, compteur de non-lues)
-| Tableau de bord statistique (effectifs, absentéisme, moyennes)
-| Bulletin de notes en **PDF** |*(le sien)* | via l'API *(ses classes)* |*(tous)* |
+### Points à connaître (transparence)
 
 - **Emploi du temps** : l'API permet de lire, créer et supprimer des créneaux, et l'étudiant les consulte dans son tableau de bord. En revanche, **la saisie des créneaux par l'administrateur se fait pour l'instant via l'API** (`POST /api/schedule`) : l'écran d'administration correspondant reste à construire.
 - **Annonces ciblées** : l'API sait cibler une classe précise (`classId`). Dans l'interface, le choix de la classe cible n'est pas encore disponible : une annonce publiée depuis l'écran est aujourd'hui **globale**.
 - **Notifications** : elles sont internes à l'application (rafraîchies toutes les 30 secondes), pas envoyées par e-mail.
+
 ---
 
 ## 4. Architecture technique
@@ -99,16 +111,17 @@ Architecture **découplée** : une application React (SPA) qui communique avec u
 ```
 
 | Couche | Technologie | Pourquoi ce choix |
-
+|---|---|---|
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS | React est la bibliothèque la plus répandue ; TypeScript réduit les erreurs d'intégration avec l'API ; Vite offre un démarrage très rapide |
 | Backend | Node.js, Express, TypeScript | Un seul langage des deux côtés ; Express est très documenté |
-| Base de données | PostgreSQL + Prisma | Données fortement relationnelles (un étudiant - une classe, une note - un étudiant et une matière) ; Prisma génère les types à partir du schéma |
+| Base de données | PostgreSQL + Prisma | Données fortement relationnelles (un étudiant → une classe, une note → un étudiant et une matière) ; Prisma génère les types à partir du schéma |
 | Authentification | JWT + bcrypt | API sans état, simple à faire évoluer ; mots de passe hachés avec sel |
 | Validation | Zod | Règles de validation centralisées et messages d'erreur clairs |
 | PDF | pdfkit | Génération côté serveur, après vérification des droits |
 | Tests | Jest + Supertest | Tests d'intégration sur de vraies requêtes HTTP |
 
 ### Structure du dépôt
+
 ```
 smart-campus/
 ├── backend/
@@ -135,7 +148,7 @@ smart-campus/
 Toutes les routes, sauf l'inscription, la connexion et l'état de santé, exigent un token (`Authorization: Bearer <token>`).
 
 | Ressource | Routes | Accès |
-
+|---|---|---|
 | `/api/auth` | `POST /register`, `POST /login`, `GET /me` | public, public, connecté |
 | `/api/users` | `GET /`, `PATCH /:id` | admin |
 | `/api/classes` | `GET /`, `GET /:id` ; `POST`, `PUT /:id`, `DELETE /:id` | connecté ; admin |
@@ -148,12 +161,32 @@ Toutes les routes, sauf l'inscription, la connexion et l'état de santé, exigen
 | `/api/bookings` | `GET /`, `POST /`, `DELETE /:id` | connecté *(annulation : son propre créneau, ou admin)* |
 | `/api/notifications` | `GET /`, `PATCH /:id`, `PATCH /read-all/mark` | connecté *(les siennes uniquement)* |
 | `/api/stats` | `GET /` | admin |
-| `/api/bulletins/:studentId` | `GET` → fichier PDF | étudiant (le mien), enseignant (ses classes), admin |
+| `/api/bulletins/:studentId` | `GET` → fichier PDF | étudiant (le sien), enseignant (ses classes), admin |
 | `/api/health` | `GET` | public |
 
 ---
+
 ## 5. Modèle de données
+
 Conçu avec la méthode **MERISE** (MCD puis MLD) et implémenté avec Prisma : 10 tables, aucune association plusieurs-à-plusieurs, donc des clés étrangères simples sans table intermédiaire.
+
+```mermaid
+erDiagram
+    Class |o--o{ User : "regroupe"
+    Class ||--o{ Subject : "propose"
+    User |o--o{ Subject : "enseigne"
+    Class ||--o{ ScheduleEntry : "planifie"
+    Subject ||--o{ ScheduleEntry : "programme"
+    User ||--o{ Absence : "subit"
+    Subject ||--o{ Absence : "concerne"
+    User ||--o{ Grade : "obtient"
+    Subject ||--o{ Grade : "concerne"
+    User ||--o{ Announcement : "publie"
+    Class |o--o{ Announcement : "cible"
+    Resource ||--o{ Booking : "est réservée"
+    User ||--o{ Booking : "réserve"
+    User ||--o{ Notification : "reçoit"
+```
 
 Les trois profils (étudiant, enseignant, administrateur) sont regroupés dans une **seule table `User`**, distinguée par un champ `role`. Ce choix simplifie les requêtes et le contrôle d'accès, au prix d'un report de certaines contraintes métier (par exemple « seul un étudiant a une classe ») dans le code applicatif.
 
@@ -195,7 +228,7 @@ cd backend
 npm install
 ```
 
-Crée le fichier de configuration à partir du modèle :
+Créez le fichier de configuration à partir du modèle :
 
 ```bash
 # macOS / Linux
@@ -207,7 +240,7 @@ copy .env.example .env
 Ouvrez `backend/.env` et renseignez les variables :
 
 | Variable | Rôle | Exemple |
-
+|---|---|---|
 | `DATABASE_URL` | Adresse de la base PostgreSQL | `postgresql://user:motdepasse@localhost:5432/smart_campus` |
 | `JWT_SECRET` | Clé qui signe les tokens (longue et aléatoire) | *voir la commande ci-dessous* |
 | `PORT` | Port de l'API | `4000` |
@@ -228,7 +261,7 @@ npm run dev
 
 L'API tourne sur http://localhost:4000. Vérification : http://localhost:4000/api/health doit afficher `{"status":"ok","database":"connected"}`.
 
-> Avec Neon, utilisez la chaîne de connexion fournie. 
+> Avec Neon, utilisez la chaîne de connexion fournie. Si `migrate deploy` échoue avec l'erreur `P1002` (verrou de migration) sur une adresse contenant `-pooler`, définissez `PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK=1` ou utilisez l'adresse de connexion directe.
 
 ### 3. Lancer le frontend
 
@@ -242,7 +275,19 @@ npm run dev
 
 L'application est disponible sur http://localhost:5173. Par défaut, elle appelle l'API sur `http://localhost:4000/api` ; pour pointer vers une autre API, définissez `VITE_API_URL` dans `frontend/.env`.
 
-### 4. Créer un compte administrateur
+### 4. Charger les données de démonstration (recommandé)
+
+Un script remplit la base avec un établissement fictif : 2 classes, 8 étudiants, 2 enseignants, un administrateur, emplois du temps, notes, absences, annonces, ressources, réservations et notifications.
+
+```bash
+cd backend
+npm run seed          # ne fait rien si la démo existe déjà
+npm run seed:reset    # supprime puis recrée uniquement les données de démo
+```
+
+Les données de démo sont repérables (e-mails en `@nextcampus.demo`) : `seed:reset` ne touche jamais aux autres comptes. La page de connexion propose ensuite trois boutons **« Essayer la démo »** (étudiant, enseignant, administrateur).
+
+### 5. (Alternative) Créer un compte administrateur à la main
 
 L'inscription crée toujours un compte **étudiant** (voir la partie Sécurité) : il n'existe volontairement aucun écran pour s'auto-promouvoir. Pour obtenir un premier administrateur :
 
@@ -266,11 +311,14 @@ Depuis le panneau d'administration, vous pouvez ensuite créer une classe et une
 5. **Admin** : ouvrir l'onglet *Statistiques*.
 
 ### Comptes de démonstration (version en ligne)
- Rôle | E-mail | Mot de passe |
 
-| Administrateur | *william.abo@2029.icam.fr* | *Doups2370* |
-| Enseignant | *prof@test.com* | *Prof2379* |
-| Étudiant | *etudiant@test.com* | *Etude2377* |
+Ces comptes ne contiennent que des données fictives et leur mot de passe est volontairement public. Ne le réutilisez jamais ailleurs. Vous pouvez aussi cliquer sur les boutons « Essayer la démo » de la page de connexion.
+
+| Rôle | E-mail | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@nextcampus.demo` | `Demo2026!` |
+| Enseignant | `enseignant@nextcampus.demo` | `Demo2026!` |
+| Étudiant | `etudiant@nextcampus.demo` | `Demo2026!` |
 
 ---
 
@@ -290,12 +338,15 @@ Cinq suites de tests d'intégration (**Jest + Supertest**) envoient de vraies re
 cd backend
 npm test
 ```
+
+> ⚠️ Les tests s'exécutent contre la base définie dans `DATABASE_URL` et suppriment les données qu'ils créent. N'utilisez pas une base contenant des données précieuses. Une base de test dédiée est une amélioration identifiée (voir la partie 11).
+
 ---
 
 ## 9. Déploiement
 
 | Brique | Service | Particularité |
-
+|---|---|---|
 | Frontend | **Vercel** | Un `vercel.json` redirige toutes les adresses vers `index.html` (sinon recharger `/login` donne une 404, ces pages n'existant que dans React Router) |
 | API | **Render** | Commande de build `npm install --include=dev && npm run build` ; le démarrage applique les migrations (`prisma migrate deploy`) |
 | Base de données | **Neon** (PostgreSQL) | Chaîne de connexion fournie à l'API par variable d'environnement |
@@ -309,14 +360,7 @@ Variables d'environnement de production :
 
 ---
 
-## 10. Documentation du projet
-
-- [Cahier des charges et feuille de route](01-cahier-des-charges.md)
-- [Journal des choix techniques](02-journal-technique.md) : décisions, difficultés rencontrées et justifications, sprint par sprint
-
----
-
-## 11. Limites connues et perspectives
+## 10. Limites connues et perspectives
 
 Les limites ci-dessous sont assumées et identifiées.
 
@@ -339,10 +383,12 @@ Les limites ci-dessous sont assumées et identifiées.
 
 ---
 
-## 12. Conclusion
+## 11. Conclusion
 
 Smart Campus montre une application fullstack menée **de la modélisation à la mise en ligne** : analyse du besoin, modèle de données MERISE, API REST sécurisée avec contrôle d'accès par rôle, interface React adaptée à trois profils, tests automatisés, génération de PDF, et déploiement continu sur trois services.
 
-Je recherche actuellement un ** Stage en développement web fullstack**.
+Au-delà du résultat, le projet a été conduit avec une méthode que je retrouverai en entreprise : modéliser avant de coder, tester ce qui est critique, documenter chaque choix et ses compromis dans un journal technique, et traiter les incidents (fichier de secrets publié par erreur, verrou de migration, redirections en production) en cherchant la cause plutôt que le symptôme.
 
-**Contact** : *[abowilliam30@gmail.com, 0758257823]* · **GitHub** : [WILLIAM04052005](https://github.com/WILLIAM04052005)
+Je recherche actuellement un **Stage ou une alternance en développement web fullstack**.
+
+**Contact** : *[à compléter : e-mail, LinkedIn]* · **GitHub** : [WILLIAM04052005](https://github.com/WILLIAM04052005)
