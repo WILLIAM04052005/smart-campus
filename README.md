@@ -171,23 +171,6 @@ Toutes les routes, sauf l'inscription, la connexion et l'état de santé, exigen
 
 Conçu avec la méthode **MERISE** (MCD puis MLD) et implémenté avec Prisma : 10 tables, aucune association plusieurs-à-plusieurs, donc des clés étrangères simples sans table intermédiaire.
 
-```mermaid
-erDiagram
-    Class |o--o{ User : "regroupe"
-    Class ||--o{ Subject : "propose"
-    User |o--o{ Subject : "enseigne"
-    Class ||--o{ ScheduleEntry : "planifie"
-    Subject ||--o{ ScheduleEntry : "programme"
-    User ||--o{ Absence : "subit"
-    Subject ||--o{ Absence : "concerne"
-    User ||--o{ Grade : "obtient"
-    Subject ||--o{ Grade : "concerne"
-    User ||--o{ Announcement : "publie"
-    Class |o--o{ Announcement : "cible"
-    Resource ||--o{ Booking : "est réservée"
-    User ||--o{ Booking : "réserve"
-    User ||--o{ Notification : "reçoit"
-```
 
 Les trois profils (étudiant, enseignant, administrateur) sont regroupés dans une **seule table `User`**, distinguée par un champ `role`. Ce choix simplifie les requêtes et le contrôle d'accès, au prix d'un report de certaines contraintes métier (par exemple « seul un étudiant a une classe ») dans le code applicatif.
 
