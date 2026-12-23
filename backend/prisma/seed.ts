@@ -1,20 +1,5 @@
-// ================================================================
 // Données de démonstration — NextCampus / Smart Campus
-//
-// Remplit la base avec un établissement fictif réaliste (2 classes,
-// 3 comptes de démonstration de rôles différents, emplois du temps,
-// notes, absences, annonces, ressources, réservations, notifications)
-// pour que la plateforme soit immédiatement présentable.
-//
-//   npm run seed          -> ne fait rien si la démo existe déjà
-//   npm run seed:reset    -> supprime puis recrée UNIQUEMENT les données démo
-//
-// Sécurité : tout ce que ce script crée est repérable (e-mails en
-// @nextcampus.demo, classes et ressources nommées explicitement). Le
-// reset ne touche jamais aux autres comptes ni aux autres données.
-// Les mots de passe de démo sont volontairement publics (ils figurent
-// dans le README) : ne jamais les réutiliser ailleurs.
-// ================================================================
+
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import { PrismaClient, DayOfWeek, NotificationType } from "@prisma/client";
