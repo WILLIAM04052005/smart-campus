@@ -18,8 +18,6 @@ const RESOURCE_NAMES = [
   "Ordinateur portable",
 ];
 
-// Générateur pseudo-aléatoire à graine fixe : les notes et absences sont
-// "aléatoires" mais identiques à chaque exécution (démo reproductible).
 function mulberry32(seed: number) {
   return () => {
     seed |= 0;
@@ -65,11 +63,11 @@ async function main() {
 
   const hash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
-  // ---------- Classes ----------
+  // Classes
   const b3 = await prisma.class.create({ data: { name: CLASS_NAMES[0], year: 2026 } });
   const b2 = await prisma.class.create({ data: { name: CLASS_NAMES[1], year: 2027 } });
 
-  // ---------- Comptes ----------
+  // Comptes 
   const mk = (first: string, last: string, email: string, role: "STUDENT" | "TEACHER" | "ADMIN", classId?: string) =>
     prisma.user.create({
       data: { firstName: first, lastName: last, email: `${email}${DEMO_DOMAIN}`, password: hash, role, classId },
@@ -93,7 +91,7 @@ async function main() {
   ];
   const featured = b3Students[0];
 
-  // ---------- Matières ----------
+  // Matières
   const sub = (name: string, classId: string, teacherId: string) =>
     prisma.subject.create({ data: { name, classId, teacherId } });
 
@@ -107,7 +105,7 @@ async function main() {
   const secu = await sub("Cybersécurité", b2.id, dubois.id);
   const systemes = await sub("Systèmes d'exploitation", b2.id, martin.id);
 
-  // ---------- Emploi du temps ----------
+  // Emploi du temps
   const slot = (classId: string, subjectId: string, dayOfWeek: DayOfWeek, startTime: string, endTime: string, room: string) => ({
     classId, subjectId, dayOfWeek, startTime, endTime, room,
   });
@@ -131,7 +129,7 @@ async function main() {
     ],
   });
 
-  // ---------- Notes ----------
+  // Notes
   // Chaque étudiant a un "niveau" (moyenne visée) ; chaque note s'en écarte un peu.
   const level = new Map<string, number>();
   [14.5, 12, 16, 10.5, 13.5].forEach((v, i) => level.set(b3Students[i].id, v));
@@ -163,7 +161,7 @@ async function main() {
   addGrades(b2Students, [reseaux, secu, systemes]);
   await prisma.grade.createMany({ data: grades });
 
-  // ---------- Absences ----------
+  // Absences
   const absences: { studentId: string; subjectId: string; date: Date; justified: boolean; comment: string | null }[] = [];
   const addAbsences = (students: { id: string }[], subjects: { id: string }[]) => {
     for (const st of students) {
