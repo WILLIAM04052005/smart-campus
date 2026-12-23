@@ -187,7 +187,7 @@ async function main() {
   );
   await prisma.absence.createMany({ data: absences });
 
-  // ---------- Annonces ----------
+  // Annonces
   await prisma.announcement.createMany({
     data: [
       {
@@ -222,7 +222,7 @@ async function main() {
     ],
   });
 
-  // ---------- Ressources et réservations ----------
+  // Ressources et réservations
   const room1 = await prisma.resource.create({ data: { name: RESOURCE_NAMES[0], type: "ROOM", capacity: 6 } });
   const roomProjet = await prisma.resource.create({ data: { name: RESOURCE_NAMES[1], type: "ROOM", capacity: 12 } });
   await prisma.resource.create({ data: { name: RESOURCE_NAMES[2], type: "ROOM", capacity: 120 } });
@@ -239,7 +239,7 @@ async function main() {
     ],
   });
 
-  // ---------- Notifications (compte mis en avant) ----------
+  // Notifications (compte mis en avant) 
   const notif = (message: string, type: NotificationType, read: boolean, ago: number) => ({
     userId: featured.id, message, type, read, createdAt: daysAgo(ago),
   });
